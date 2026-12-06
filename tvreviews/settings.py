@@ -20,7 +20,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-fuwe_t2hex0sxqc9zca!68!1+u=e9!7#%_)=(5xi5pj6w!(y9j'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -136,3 +135,5 @@ ALLOWED_HOSTS = [".vercel.app", "127.0.0.1", "localhost"]
 CSRF_TRUSTED_ORIGINS = ["https://*.vercel.app"]
 DATABASES = {"default": dj_database_url.config()}
 STATIC_ROOT = BASE_DIR / "staticfiles"
+MESSAGE_STORAGE = "django.contrib.messages.storage.cookie.CookieStorage"
+SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
