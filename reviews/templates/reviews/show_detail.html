@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}{{ show.show_name }} - TV Ratings{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'browse_shows' %}" class="text-decoration-none">&larr; Back to All Shows</a>
+</div>
+
+<div class="card p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <span class="badge text-bg-dark border border-secondary mb-2">{{ show.genre.genre_name }}</span>
+            <h1 class="mb-1">{{ show.show_name }}</h1>
+            <p class="text-muted-plum mb-0">
+                First Aired: <strong>{{ show.first_aired|default:"TBA" }}</strong> &bull;
+                Last Aired: <strong>{{ show.last_aired|default:"Present" }}</strong> &bull;
+                Total Ratings: <strong>{{ show.rating_count }}</strong>
+            </p>
+        </div>
+        <div class="text-md-end">
+            <div class="text-muted-plum small mb-1">Overall Average</div>
+            {% if overall_avg %}
+                <span class="score-badge fs-5">{{ overall_avg|floatformat:1 }} / 10</span>
+            {% else %}
+                <span class="text-muted-plum">Not rated yet</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<h2 class="mb-3">Seasons</h2>
+<div class="table-responsive mb-5">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Season</th>
+                <th>Episodes</th>
+                <th>First Aired</th>
+                <th>Last Aired</th>
+                <th>Avg Score</th>
+                <th class="text-end">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for season in seasons %}
+            <tr>
+                <td><strong>Season {{ season.season_number }}</strong></td>
+                <td>{{ season.episode_count }}</td>
+                <td>{{ season.first_aired|default:"TBA" }}</td>
+                <td>{{ season.last_aired|default:"Present" }}</td>
+                <td>
+                    {% if season.avg_score %}
+                        <span class="score">{{ season.avg_score|floatformat:1 }} / 10</span>
+                    {% else %}
+                        <span class="text-muted-plum">&mdash;</span>
+                    {% endif %}
+                </td>
+                <td class="text-end">
+                    <a href="/rate/{{ season.season_id }}/" class="btn btn-wine btn-sm">Rate this season</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted-plum">No seasons listed for this show yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 class="mb-3">User Reviews ({{ reviews|length }})</h2>
+{% if reviews %}
+    <div class="d-flex flex-column gap-3">
+        {% for r in reviews %}
+        <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                    <strong>{{ r.user.first_name }} {{ r.user.last_name }}</strong>
+                    <span class="text-muted-plum ms-2">&bull; Season {{ r.season.season_number }}</span>
+                </div>
+                <span class="score-badge">{{ r.score }} / 10</span>
+            </div>
+            {% if r.review_text %}
+                <p class="mb-0">{{ r.review_text }}</p>
+            {% else %}
+                <p class="mb-0 text-muted-plum fst-italic">Score-only rating (no written review).</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card p-4 text-center">
+        <p class="mb-0 text-muted-plum">No reviews yet. Pick a season above to leave the first rating!</p>
+    </div>
+{% endif %}
+{% endblock %}
