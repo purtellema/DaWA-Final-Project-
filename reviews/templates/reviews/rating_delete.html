@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Delete rating{% endblock %}
+{% block content %}
+<h1>Delete this rating?</h1>
+<p>{{ rating.season.show.show_name }}, season {{ rating.season.season_number }}: you gave it <strong>{{ rating.score }}/10</strong>.</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Yes, delete it</button>
+  <a class="btn btn-secondary" href="/pick-user/">Cancel</a>
+</form>
+{% endblock %}
