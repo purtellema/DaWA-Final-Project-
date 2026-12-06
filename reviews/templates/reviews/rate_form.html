@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Edit{% else %}Rate{% endif %} {{ season.show.show_name }}{% endblock %}
+{% block content %}
+<h1>{% if editing %}Edit your rating{% else %}Rate a season{% endif %}</h1>
+<h5 class="text-muted">{{ season.show.show_name }}, season {{ season.season_number }}</h5>
+<p>Rating as {{ me.first_name }} {{ me.last_name }}. <a href="/pick-user/">Not you?</a></p>
+<form method="post" novalidate style="max-width:520px">
+  {% csrf_token %}
+  {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+  <div class="mb-3">
+    <label class="form-label" for="id_score">Score (1 to 10)</label>
+    {{ form.score }}
+    {% for e in form.score.errors %}<div class="text-danger">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="id_review_text">Review (optional)</label>
+    {{ form.review_text }}
+    {% for e in form.review_text.errors %}<div class="text-danger">{{ e }}</div>{% endfor %}
+  </div>
+  <button class="btn btn-primary" type="submit">Save rating</button>
+</form>
+{% endblock %}

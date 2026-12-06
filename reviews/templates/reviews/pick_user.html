@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Who are you?{% endblock %}
+{% block content %}
+<h1>Who are you?</h1>
+<p>Pick the account you want to rate as.</p>
+<form method="post">
+  {% csrf_token %}
+  <select name="user_id" class="form-select mb-3" style="max-width:320px">
+    {% for u in users %}
+      <option value="{{ u.user_id }}" {% if me and me.user_id == u.user_id %}selected{% endif %}>{{ u.first_name }} {{ u.last_name }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-primary" type="submit">Continue</button>
+</form>
+{% endblock %}

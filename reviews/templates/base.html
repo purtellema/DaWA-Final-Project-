@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}TV Ratings{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root{
+            --bg: #2f0313;
+            --surface: #490c2c;
+            --wine: #931933;
+            --wine-dark: #561b28;
+            --accent: #dd9d3d;
+            --text: #F6EBDD;
+            --muted: #B9A3BE;
+        }
+        body { background: var(--bg); color: var(--text); }
+        .navbar { background: var(--surface); border-bottom: 2px solid var(--wine); }
+        .navbar .nav-link, .navbar-brand { color: var(--text); }
+        .navbar .nav-link:hover { color: var(--accent); }
+        .navbar-brand { font-weight: 700; letter-spacing: .5px; }
+        .card { background: var(--surface); border: 1px solid var(--wine); color: var(--text); }
+        .btn-wine { background: var(--wine); color: var(--text); border: none; }
+        .btn-wine:hover { background: var(--wine-dark); color: var(--text); }
+        .score { color: var(--accent); font-weight: 700; }
+        .text-muted-plum { color: var(--muted); }
+        .table { --bs-table-bg: var(--surface); --bs-table-color: var(--text); }
+        .alert { background: var(--surface); border: 1px solid var(--accent); color: var(--text); }
+        .alert-danger { border-color: #dc3545; }
+        a { color: var(--accent); }
+        a:hover { color: var(--text); }
+        .form-control, .form-select { background: var(--surface); border: 1px solid var(--wine); color: var(--text); }
+        .form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: none; background: var(--surface); color: var(--text); }
+        h1, h2, h3 { color: var(--text); }
+        .score-badge { background: var(--accent); color: var(--bg); font-weight: 700; border-radius: 999px; padding: .2rem .7rem; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-md">
+        <div class="container">
+          <a class="navbar-brand" href="/shows/">TV Ratings</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link" href="/shows/">Shows</a></li>
+              <li class="nav-item"><a class="nav-link" href="/reviews/">All Reviews</a></li>
+              <li class="nav-item"><a class="nav-link" href="/my-reviews/">My Reviews</a></li>
+              <li class="nav-item"><a class="nav-link" href="/dashboard/">Dashboard</a></li>
+            </ul>
+            <a class="btn btn-wine btn-sm" href="/pick-user/">
+              {% if current_user_name %}{{ current_user_name }}{% else %}Pick a user{% endif %}
+            </a>
+          </div>
+        </div>
+    </nav>
+    <main class="container py-4">
+        {% for m in messages %}
+            <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags }}{% endif %}">{{ m }}</div>
+        {% endfor %}
+    
+        {% block content %}{% endblock %}
+    </main>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
