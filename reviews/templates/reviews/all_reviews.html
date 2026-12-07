@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}All Reviews{% endblock %}
+{% block content %}
+<h1 class="mb-4">All Reviews</h1>
+{% for r in reviews %}
+  <div class="card p-3 mb-3">
+    <div class="d-flex justify-content-between">
+      <strong>{{ r.season.show.show_name }}, Season {{ r.season.season_number }}</strong>
+      <span class="score-badge">{{ r.score }}</span>
+    </div>
+    <p class="mb-1">
+      {% if r.review_text %}{{ r.review_text }}{% else %}<em class="text-muted-plum">No written review</em>{% endif %}
+    </p>
+    <small class="text-muted-plum">{{ r.user.first_name }} {{ r.user.last_name }} · {{ r.season.show.genre.genre_name }}</small>
+  </div>
+{% empty %}
+  <p>No reviews yet.</p>
+{% endfor %}
+{% endblock %}
