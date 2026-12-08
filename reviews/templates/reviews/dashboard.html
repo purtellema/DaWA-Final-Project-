@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block extra_head %}
+<style>
+  .bar-track { background: var(--bg); border-radius: 999px; height: 10px; }
+  .bar-fill { background: linear-gradient(90deg, var(--wine), var(--accent)); border-radius: 999px; height: 10px; }
+</style>
+{% endblock %}
+{% block content %}
+<h1 class="mb-4">Dashboard</h1>
+
+<div class="row mb-4">
+  <div class="col-6"><div class="card p-3 text-center">
+    <div class="score fs-2">{{ totals.total }}</div><small class="text-muted-plum">Total ratings</small></div></div>
+  <div class="col-6"><div class="card p-3 text-center">
+    <div class="score fs-2">{{ totals.overall_avg|floatformat:1|default:"-" }}</div><small class="text-muted-plum">Average score</small></div></div>
+</div>
+
+<h2 class="h4 mb-3">Average score by show</h2>
+{% for s in by_show %}
+  <div class="card p-3 mb-2">
+    <div class="d-flex justify-content-between">
+      <span><strong>{{ s.show_name }}</strong> <small class="text-muted-plum">{{ s.genre.genre_name }} · {{ s.num_ratings }} rating{{ s.num_ratings|pluralize }}</small></span>
+      {% if s.avg_score %}<span class="score-badge">{{ s.avg_score|floatformat:1 }}</span>{% else %}<span class="text-muted-plum">No ratings</span>{% endif %}
+    </div>
+    {% if s.avg_score %}
+      <div class="bar-track mt-2"><div class="bar-fill" style="width: {% widthratio s.avg_score 10 100 %}%"></div></div>
+    {% endif %}
+  </div>
+{% endfor %}
+
+<h2 class="h4 mt-4 mb-3">Ratings by genre</h2>
+{% for g in by_genre %}
+  <div class="d-flex justify-content-between border-bottom py-2" style="border-color: var(--wine) !important;">
+    <span>{{ g.genre_name }}</span><span class="score">{{ g.num_ratings }}</span>
+  </div>
+{% endfor %}
+{% endblock %}
