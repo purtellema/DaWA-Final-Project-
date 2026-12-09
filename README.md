@@ -9,8 +9,8 @@ To run the application locally, clone the repository (`git clone <LINK_TO_GITHUB
 
 # Behind the product- Where the app reads and writes
 
-The app reads: Browse Shows (/shows/), Show Detail (/shows/<id>/), All Reviews (/reviews/), My Reviews(/my-reviews/), and Dashboard (/dashboard/) pages query shows, seasons, ratings, and users to display catalog listings, genre filters, season breakdowns, review feeds, and user summary statistics.
-The app writes: A User Picker (/pick-user/), which writes the active user_id into a signed session cookie; Create Rating, which inserts a new row into ratings and increments shows.rating_count by 1; Edit Rating, which updates score, review_text, and rated_at on an existing ratings row owned by the active user; finally Delete Rating, which deletes a ratings row owned by the active user and decrements shows.rating_count by 1.
+All reviews reads every rating together with the user who wrote it, the season, the show, and the show’s genre. Django’s select_related follows the foreign keys, so everything comes back in one query instead on one query per rating. My reviews does the same for only the user picked on, using the user_id kept in the session. If nobody is picked, it sends the visitor to the picker first. It’s edit and delete buttons link to the pages in reviews/rating_views.py. The dashboard uses aggregation. Django’s annotate with Count and Avg groups the ratings by show to get a count and an average score, groups them by genre to get a count, and computes the overall total and average. Shows with no ratings are listed last. These three pages only read from the database, they never write to it. 
+
 
 # Our transaction and what it protects 
 Transaction: rating a season

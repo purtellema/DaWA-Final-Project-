@@ -39,7 +39,6 @@ CREATE TABLE ratings (
     season_id INTEGER NOT NULL REFERENCES seasons(season_id) ON DELETE CASCADE,
     score INTEGER NOT NULL CHECK (score >= 1 AND score <= 10),
     review_text TEXT,
-    rated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT unique_user_season_rating UNIQUE (user_id, season_id));
 
 
